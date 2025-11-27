@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="layout">
+    <!-- MAIN TODO APP -->
+    <div class="app">
+      <h1>My To-Do List</h1>
+
+      <!-- Input row: task text + priority + due date + add -->
+      <div class="input-row">
+        <input id="task-input" type="text" placeholder="Add a new task..." />
+
+        <select id="priority-select">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+
+        <!-- Due date input -->
+        <input id="due-date-input" type="date" />
+
+        <button id="add-btn">Add</button>
+      </div>
+
+      <!-- Filter buttons -->
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="high">High</button>
+        <button class="filter-btn" data-filter="medium">Medium</button>
+        <button class="filter-btn" data-filter="low">Low</button>
+      </div>
+
+      <ul id="task-list"></ul>
+
+      <div class="footer">
+        <button id="clear-completed">Clear Completed</button>
+        <span id="task-count">0 tasks</span>
+      </div>
+    </div>
+
+    <!-- STATS CARD ON THE SIDE -->
+    <div class="stats-panel">
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <span class="stat-value" id="stat-completed">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completion</span>
+          <span class="stat-value" id="stat-percent">0%</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-pill stat-high">
+          High • <span id="stat-high">0</span>
+        </div>
+        <div class="stat-pill stat-medium">
+          Med • <span id="stat-medium">0</span>
+        </div>
+        <div class="stat-pill stat-low">
+          Low • <span id="stat-low">0</span>
+        </div>
+      </div>
+
+      <div class="stats-row stats-small">
+        <span id="stat-due-today">Due Today: 0</span>
+        <span id="stat-overdue">Overdue: 0</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
